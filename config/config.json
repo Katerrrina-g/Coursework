@@ -1,0 +1,109 @@
+{
+  "input_csv": "data/raw/2024-10-10 15-58-01 018 rcms.csv",
+  "output_dir": "results",
+  "sampling": {
+    "expected_fs_hz": 200.0,
+    "fs_tolerance_hz": 0.5
+  },
+  "filters": {
+    "ecg": {
+      "morphology_band_hz": [0.5, 40.0],
+      "detection_band_hz": [8.0, 30.0],
+      "order": 3
+    },
+    "rheo": {
+      "highpass_hz": 0.55,
+      "lowpass_hz": 20.0,
+      "order": 3,
+      "smoothing_s": 0.12
+    },
+    "base": {
+      "lowpass_hz": 2.0,
+      "order": 3
+    },
+    "respiration": {
+      "band_hz": [0.08, 0.60],
+      "order": 3,
+      "amplitude_window_s": 5.0
+    }
+  },
+  "ecg": {
+    "min_peak_distance_s": 0.25,
+    "refractory_s": 0.40,
+    "detection_window_s": 5.0,
+    "threshold_fraction": 0.10,
+    "clip_percentile": 99.5,
+    "template_halfwidth_s": 0.12,
+    "template_corr_min": 0.35,
+    "searchback_rr_factor": 1.6,
+    "searchback_corr_min": 0.55
+  },
+  "kubicek": {
+    "rheo_signal_type": "delta_z",
+    "rheo_unit": "mOhm",
+    "rho_ohm_cm": 135.0,
+    "rho_is_measured": false,
+    "L_cm": 25.0,
+    "L_is_measured": false,
+    "L_sensitivity_cm": [20.0, 25.0, 30.0, 35.0],
+    "rho_sensitivity_ohm_cm": [120.0, 135.0, 150.0],
+    "systolic_window_s": [0.10, 0.42],
+    "derivative_smoothing_s": 0.15
+  },
+  "quality": {
+    "rr_min_s": 0.50,
+    "rr_max_s": 1.60,
+    "te_min_s": 0.12,
+    "te_max_s": 0.38,
+    "dzdt_min_ohm_s": 0.20,
+    "dzdt_max_ohm_s": 2.00,
+    "z0_min_ohm": 15.0,
+    "z0_max_ohm": 30.0,
+    "base_step_threshold_ohm": 0.50,
+    "rheo_ptp_threshold_ohm": 0.50
+  },
+  "respiration": {
+    "states": {
+      "normal": [
+        [600.0, 830.0],
+        [900.0, 1440.0],
+        [1600.0, 1750.0],
+        [1880.0, 1925.0],
+        [2120.0, 2240.0],
+        [2400.0, 2500.0],
+        [2700.0, 2900.0],
+        [3000.0, 3200.0],
+        [3400.0, 3500.0]
+      ],
+      "hold_inhale": [
+        [254.0, 290.0],
+        [1793.0, 1831.0],
+        [2352.0, 2371.5],
+        [2957.0, 2985.0],
+        [3263.0, 3290.0]
+      ],
+      "hold_exhale": [
+        [476.0, 493.0],
+        [1558.0, 1571.0],
+        [3360.0, 3371.0]
+      ]
+    },
+    "state_labels": {
+      "normal": "Спокойное дыхание",
+      "hold_inhale": "Задержка после вдоха",
+      "hold_exhale": "Задержка после выдоха",
+      "other": "Прочее / переходы"
+    },
+    "guard_s": 2.0,
+    "auto_hold_threshold_mohm": 15.0,
+    "auto_hold_min_duration_s": 6.0,
+    "block_s": 10.0,
+    "min_cycles_per_block": 5,
+    "enable_friedman_sensitivity": true
+  },
+  "visualization": {
+    "dpi": 160,
+    "overview_points": 18000,
+    "zoom_window_s": 20.0
+  }
+}
