@@ -1,0 +1,30 @@
+﻿file,description,exists
+fig00_overview.png,Обзор исходных сигналов,True
+fig01_raw_rheo.png,Исходная RHEO_1,True
+fig02_filtered_rheo.png,Отфильтрованная RHEO_1,True
+fig03_raw_base.png,Исходный BASE_1,True
+fig04_filtered_base.png,Отфильтрованный BASE_1,True
+fig05_raw_ecg.png,Исходная ЭКГ,True
+fig06_filtered_ecg.png,Отфильтрованная ЭКГ,True
+fig07_ecg_r_peaks.png,ЭКГ с R-зубцами,True
+fig08_hr_timeseries.png,ЧСС во времени,True
+fig09_cycle_examples.png,Примеры кардиоциклов,True
+fig10_cycle_overlay.png,Наложение кардиоциклов,True
+fig11_sv_timeseries.png,УО во времени,True
+fig12_method_comparison.png,Сравнение методов,True
+fig13_sv_distribution.png,Распределение УО,True
+fig14_respiration_states.png,Дыхательные состояния,True
+fig14b_respiration_zoom.png,Увеличенные фрагменты задержек,True
+fig15_hr_states.png,ЧСС по состояниям,True
+fig16_sv_states.png,УО по состояниям,True
+fig17_state_means_sv.png,Средние УО,True
+fig18_state_means_hr.png,Средние ЧСС,True
+fig19_boxplot_sv.png,Boxplot УО,True
+fig20_boxplot_hr.png,Boxplot ЧСС,True
+fig21_maneuver_paired.png,Парные изменения по маневрам,True
+fig22_sensitivity.png,Чувствительность к L и rho,True
+fig23_quality.png,Контроль качества,True
+fig24_spectra.png,Спектры,True
+fig25_filter_response.png,АЧХ фильтров,True
+fig26_signal_type.png,Тип реографического сигнала,True
+fig27_ecg_detection_qa.png,Проверка R-детекции,True
