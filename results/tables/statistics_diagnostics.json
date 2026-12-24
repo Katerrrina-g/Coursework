@@ -1,0 +1,89 @@
+{
+  "hr_mean_bpm": {
+    "normality": {
+      "normal": {
+        "n": 168,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9929836696340534,
+        "p_value": 0.5949949937253602
+      },
+      "hold_inhale": {
+        "n": 15,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.974655787362539,
+        "p_value": 0.9200141646041399
+      },
+      "hold_exhale": {
+        "n": 3,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9092521140869876,
+        "p_value": 0.41558900586812975
+      }
+    },
+    "levene_statistic": 2.8032022785299127,
+    "levene_p": 0.06322091933497945,
+    "group_n": {
+      "normal": 168,
+      "hold_inhale": 15,
+      "hold_exhale": 3
+    }
+  },
+  "sv1_mean_ml": {
+    "normality": {
+      "normal": {
+        "n": 168,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9929252600175116,
+        "p_value": 0.5876513206749017
+      },
+      "hold_inhale": {
+        "n": 15,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.8787000942278164,
+        "p_value": 0.04537500273087628
+      },
+      "hold_exhale": {
+        "n": 3,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9734686783975305,
+        "p_value": 0.6875214715130098
+      }
+    },
+    "levene_statistic": 26.127803239208763,
+    "levene_p": 1.0431970487595908e-10,
+    "group_n": {
+      "normal": 168,
+      "hold_inhale": 15,
+      "hold_exhale": 3
+    }
+  },
+  "sv2_mean_ml": {
+    "normality": {
+      "normal": {
+        "n": 168,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.9851040857391079,
+        "p_value": 0.06991655952546404
+      },
+      "hold_inhale": {
+        "n": 15,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.8475674185131514,
+        "p_value": 0.016044981257556365
+      },
+      "hold_exhale": {
+        "n": 3,
+        "test": "Shapiro-Wilk",
+        "statistic": 0.8505217491663368,
+        "p_value": 0.24184640145080838
+      }
+    },
+    "levene_statistic": 4.515739338098465,
+    "levene_p": 0.012181414596114735,
+    "group_n": {
+      "normal": 168,
+      "hold_inhale": 15,
+      "hold_exhale": 3
+    }
+  }
+}

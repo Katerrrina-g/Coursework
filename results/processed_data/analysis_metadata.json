@@ -1,0 +1,404 @@
+{
+  "generated_at": "2026-11-28T19:36:09",
+  "program_version": "1.0.0",
+  "config_fingerprint": "dd3ed95598e5c7cd17324711c2d54027194194caac5ab28188dad34ffec946c6",
+  "config": {
+    "input_csv": "data/raw/2024-10-10 15-58-01 018 rcms.csv",
+    "output_dir": "results",
+    "random_seed": 20241010,
+    "sampling": {
+      "expected_fs_hz": 200.0,
+      "fs_tolerance_hz": 0.5,
+      "time_tolerance_s": 1e-06
+    },
+    "columns": {
+      "time": "TIME_s",
+      "rheo": "RHEO_1",
+      "base": "BASE_1",
+      "ecg": "ECG_V"
+    },
+    "filters": {
+      "ecg": {
+        "morphology_band_hz": [
+          0.5,
+          40.0
+        ],
+        "detection_band_hz": [
+          8.0,
+          30.0
+        ],
+        "order": 3
+      },
+      "rheo": {
+        "highpass_hz": 0.55,
+        "lowpass_hz": 20.0,
+        "order": 3,
+        "smoothing_s": 0.12
+      },
+      "base": {
+        "lowpass_hz": 2.0,
+        "order": 3
+      },
+      "respiration": {
+        "band_hz": [
+          0.08,
+          0.6
+        ],
+        "order": 3,
+        "amplitude_window_s": 5.0
+      }
+    },
+    "ecg": {
+      "min_peak_distance_s": 0.25,
+      "refractory_s": 0.4,
+      "detection_window_s": 5.0,
+      "threshold_fraction": 0.1,
+      "threshold_floor_fraction": 0.02,
+      "clip_percentile": 99.5,
+      "template_halfwidth_s": 0.12,
+      "template_corr_min": 0.35,
+      "searchback_rr_factor": 1.6,
+      "searchback_corr_min": 0.55,
+      "searchback_height_fraction": 0.05,
+      "ectopic_rr_low": 0.75,
+      "ectopic_rr_high": 1.3
+    },
+    "kubicek": {
+      "rheo_signal_type": "delta_z",
+      "rheo_unit": "mOhm",
+      "rho_ohm_cm": 135.0,
+      "rho_is_measured": false,
+      "L_cm": 25.0,
+      "L_is_measured": false,
+      "L_sensitivity_cm": [
+        20.0,
+        25.0,
+        30.0,
+        35.0
+      ],
+      "rho_sensitivity_ohm_cm": [
+        120.0,
+        135.0,
+        150.0
+      ],
+      "systolic_window_s": [
+        0.1,
+        0.42
+      ],
+      "b_search_start_s": 0.0,
+      "derivative_smoothing_s": 0.15,
+      "te_alt_window_s": [
+        0.12,
+        0.38
+      ]
+    },
+    "quality": {
+      "rr_min_s": 0.5,
+      "rr_max_s": 1.6,
+      "te_min_s": 0.12,
+      "te_max_s": 0.38,
+      "dzdt_min_ohm_s": 0.2,
+      "dzdt_max_ohm_s": 2.0,
+      "z0_min_ohm": 15.0,
+      "z0_max_ohm": 30.0,
+      "base_step_threshold_ohm": 0.5,
+      "base_diff_threshold_ohm": 0.2,
+      "rheo_ptp_threshold_ohm": 0.5,
+      "rheo_derivative_ratio": 3.0,
+      "sv_mad_k": 6.0
+    },
+    "respiration": {
+      "states": {
+        "normal": [
+          [
+            600.0,
+            830.0
+          ],
+          [
+            900.0,
+            1440.0
+          ],
+          [
+            1600.0,
+            1750.0
+          ],
+          [
+            1880.0,
+            1925.0
+          ],
+          [
+            2120.0,
+            2240.0
+          ],
+          [
+            2400.0,
+            2500.0
+          ],
+          [
+            2700.0,
+            2900.0
+          ],
+          [
+            3000.0,
+            3200.0
+          ],
+          [
+            3400.0,
+            3500.0
+          ]
+        ],
+        "hold_inhale": [
+          [
+            254.0,
+            290.0
+          ],
+          [
+            1793.0,
+            1831.0
+          ],
+          [
+            2352.0,
+            2371.5
+          ],
+          [
+            2957.0,
+            2985.0
+          ],
+          [
+            3263.0,
+            3290.0
+          ]
+        ],
+        "hold_exhale": [
+          [
+            476.0,
+            493.0
+          ],
+          [
+            1558.0,
+            1571.0
+          ],
+          [
+            3360.0,
+            3371.0
+          ]
+        ]
+      },
+      "state_labels": {
+        "normal": "Спокойное дыхание",
+        "hold_inhale": "Задержка после вдоха",
+        "hold_exhale": "Задержка после выдоха",
+        "other": "Прочее / переходы"
+      },
+      "state_colors": {
+        "normal": "#4C72B0",
+        "hold_inhale": "#DD8452",
+        "hold_exhale": "#55A868",
+        "other": "#BBBBBB"
+      },
+      "guard_s": 2.0,
+      "auto_hold_threshold_mohm": 15.0,
+      "auto_hold_min_duration_s": 6.0,
+      "auto_hold_merge_gap_s": 2.0,
+      "block_s": 10.0,
+      "min_cycles_per_block": 5,
+      "enable_friedman_sensitivity": true
+    },
+    "visualization": {
+      "dpi": 160,
+      "overview_points": 18000,
+      "zoom_window_s": 20.0,
+      "figsize_wide": [
+        16.0,
+        8.0
+      ],
+      "figsize_single": [
+        14.0,
+        5.0
+      ],
+      "font_family": "DejaVu Sans"
+    },
+    "report": {
+      "title": "Анализ ЭКГ и импедансной кардиографии",
+      "subject_note": "Одна запись одного испытуемого; выводы не следует переносить на популяцию."
+    }
+  },
+  "software": {
+    "python": "3.14.0",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "input": {
+    "path": "C:\\Прочее\\Курсовая\\data\\raw\\2024-10-10 15-58-01 018 rcms.csv",
+    "size_bytes": 41955406,
+    "mtime": "2026-11-28T12:06:56.548337"
+  },
+  "data_passport": {
+    "file": "C:\\Прочее\\Курсовая\\data\\raw\\2024-10-10 15-58-01 018 rcms.csv",
+    "file_size_mb": 41.96,
+    "n_rows": 758285,
+    "n_columns": 8,
+    "fs_hz": 199.99999999790816,
+    "dt_ms": 5.000000000052296,
+    "duration_s": 3791.42,
+    "duration_min": 63.190333333333335,
+    "raw_columns": [
+      "TIME_s",
+      "RHEO_1_m?й",
+      "BASE_1_?й",
+      "ECG_V",
+      "RHEO_2_m?й",
+      "BASE_2_?й",
+      "QS_1_?й",
+      "QS_2_?й"
+    ],
+    "column_map": {
+      "time": "TIME_s",
+      "rheo": "RHEO_1_m?й",
+      "base": "BASE_1_?й",
+      "ecg": "ECG_V",
+      "rheo_2": "RHEO_2_m?й",
+      "base_2": "BASE_2_?й",
+      "qs_1": "QS_1_?й",
+      "qs_2": "QS_2_?й"
+    },
+    "warnings": []
+  },
+  "r_detection": {
+    "n_candidates": 4091,
+    "n_after_refine": 4091,
+    "removed_low_correlation": 2,
+    "removed_refractory": 1,
+    "inserted_searchback": 0,
+    "n_peaks": 4088,
+    "median_rr_s": 0.9300000000098407,
+    "median_hr_bpm": 64.51612903157539,
+    "min_rr_s": 0.6450000000066893,
+    "max_rr_s": 1.4700000000152613,
+    "median_template_corr": 0.9928095732749392,
+    "min_template_corr": 0.9562462773494413,
+    "n_ectopic": 21,
+    "clip_cap": 0.0001591447958062102,
+    "threshold_median": 1.3480021589045313e-05
+  },
+  "kubicek_summary": {
+    "n_cycles": 4087,
+    "n_quality": 3925,
+    "fraction_quality": 0.9603621238071935,
+    "rho_ohm_cm": 135.0,
+    "rho_is_measured": false,
+    "L_cm": 25.0,
+    "L_is_measured": false,
+    "rheo_signal_type": "delta_z",
+    "rheo_unit": "mOhm",
+    "median_hr_bpm": 64.51612903158328,
+    "median_sv1_ml": 36.653363783454715,
+    "mean_sv1_ml": 36.56735055479334,
+    "sd_sv1_ml": 4.107372939215543,
+    "median_sv2_ml": 17.194331703516404,
+    "median_te_s": 0.22500000000235332,
+    "median_dzdt_max_ohm_s": 0.8336513825126352,
+    "median_z0_ohm": 20.783129447686978,
+    "exclusion_counts": {
+      "q_rr": 0,
+      "q_ectopic": 21,
+      "q_te": 1,
+      "q_dzdt": 3,
+      "q_z0": 0,
+      "q_base": 131,
+      "q_rheo": 10,
+      "q_sv": 19
+    },
+    "corr_sv1_sv2": 0.8369061121990414,
+    "mean_diff_sv1_sv2_ml": 19.277904257272944
+  },
+  "assumptions": {
+    "rho_ohm_cm": 135.0,
+    "rho_is_measured": false,
+    "L_cm": 25.0,
+    "L_is_measured": false,
+    "rheo_signal_type": "delta_z",
+    "note": "L не содержится в записи. Абсолютные мл — сценарий при принятом L; основная инвариантная величина — SV/L²."
+  },
+  "state_intervals": {
+    "normal": [
+      [
+        600.0,
+        830.0
+      ],
+      [
+        900.0,
+        1440.0
+      ],
+      [
+        1600.0,
+        1750.0
+      ],
+      [
+        1880.0,
+        1925.0
+      ],
+      [
+        2120.0,
+        2240.0
+      ],
+      [
+        2400.0,
+        2500.0
+      ],
+      [
+        2700.0,
+        2900.0
+      ],
+      [
+        3000.0,
+        3200.0
+      ],
+      [
+        3400.0,
+        3500.0
+      ]
+    ],
+    "hold_inhale": [
+      [
+        254.0,
+        290.0
+      ],
+      [
+        1793.0,
+        1831.0
+      ],
+      [
+        2352.0,
+        2371.5
+      ],
+      [
+        2957.0,
+        2985.0
+      ],
+      [
+        3263.0,
+        3290.0
+      ]
+    ],
+    "hold_exhale": [
+      [
+        476.0,
+        493.0
+      ],
+      [
+        1558.0,
+        1571.0
+      ],
+      [
+        3360.0,
+        3371.0
+      ]
+    ]
+  },
+  "n_cycles_total": 4087,
+  "n_cycles_quality": 3925
+}
